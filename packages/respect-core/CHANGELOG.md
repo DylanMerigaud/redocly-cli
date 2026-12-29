@@ -1,5 +1,16 @@
 # @redocly/respect-core
 
+## 2.100.0
+
+### Patch Changes
+
+- Fixed an issue where the TypeScript types of `@redocly/respect-core` relied on the `json-schema-to-ts` package without listing it as a dependency.
+  The Arazzo types of `@redocly/respect-core` and `@redocly/openapi-core` follow the Arazzo Specification more closely, for example a `Replacement` requires its `target` and `value`.
+- Fixed an issue where an inserted value with a quote made a JSON Lines request body invalid in Respect.
+  If you escaped such values by hand, such as `a\"b`, remove the escapes.
+- Fixed an issue where Respect sent a JSON request body written as text in a step, such as `{"id": {$inputs.id}}`, as a JSON string.
+- Updated @redocly/openapi-core to v2.100.0.
+
 ## 2.99.0
 
 ### Minor Changes
